@@ -73,8 +73,10 @@ terraform -chdir=terraform destroy -no-color 2>&1 | tee terraform/destroy.log
 
 After teardown set TF_EXPECT_DESTROYED=true. Running Lab 3 in this mode skips TC3.5 by design and verifies empty state plus the destroy log in TC3.6. The Windows copy of verify.sh used CRLF. The run used a temporary LF copy compared byte-for-byte with the Git blob before execution. A fresh checkout uses LF via .gitattributes.
 
-## Practice PR draft
+## Fork CD workflow
 
-**Title** — AI316B DevOps mock | Abhishek Tripathi | 202401100300010 | CSE AI A
+The original mock supplied no workflow. The [TaskFlow CD workflow](https://github.com/AbhishekTripathi2005/SSED-ESE-Mock/actions/workflows/cd.yml) runs manually on the personal fork's main branch. The publish option requires the repository secret DOCKERHUB_TOKEN with Docker Hub write access. It pushes a unique tag per run and attempt. The verify-existing option tests 1.0.0 and skips publication.
 
-**Description** — I implemented TaskFlow deployment, registry distribution, Terraform, Kubernetes, Helm and monitoring. The submission includes the verification reports, incident and recovery evidence, conceptual answers and AI disclosure. This is a practice submission only.
+A separate runner uses docker-compose.deploy.yml to pull the selected images and test the stack on loopback port 8080. The storage test replaces the disposable containers and checks that a task survives while the Redis cache starts empty. Cleanup removes the runner's test volumes. The local lab and VM are independent of this temporary deployment.
+
+The [mock submission](https://github.com/atindeRR/SSED-ESE-Mock/pull/39) retains the existing title and links the PDF. The exam declaration is included for student review. No Moodle submission is made by this workflow.
