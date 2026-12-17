@@ -21,7 +21,7 @@ jobs:
     outputs:
       tag: ${{ steps.version.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Authenticate with Docker Hub
@@ -59,7 +59,7 @@ jobs:
       COMPOSE_PROJECT_NAME: ssed-cd-${{ github.run_id }}
       WEB_PORT: '8080'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Pull Docker Hub images with Compose
